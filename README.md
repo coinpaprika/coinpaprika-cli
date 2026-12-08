@@ -62,7 +62,6 @@ Priority: `--api-key` flag > env var > config file.
 | `exchange-markets` | Exchange markets | `coinpaprika-cli exchange-markets binance` |
 | `tags` | List tags | `coinpaprika-cli tags` |
 | `tag` | Tag details | `coinpaprika-cli tag defi` |
-| `person` | Person details | `coinpaprika-cli person vitalik-buterin` |
 | `search` | Search everything | `coinpaprika-cli search bitcoin` |
 | `convert` | Currency conversion | `coinpaprika-cli convert btc-bitcoin usd-us-dollars` |
 | `platforms` | Contract platforms | `coinpaprika-cli platforms` |

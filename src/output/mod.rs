@@ -168,7 +168,6 @@ pub mod tickers;
 pub mod ohlcv;
 pub mod exchanges;
 pub mod tags;
-pub mod people;
 pub mod search;
 pub mod convert;
 pub mod contracts;

@@ -56,12 +56,16 @@ fn ticker_rejects_a_dot_segment_id() {
 }
 
 #[test]
-fn person_rejects_a_percent_encoded_traversal_id() {
+fn person_fails_fast_without_calling_the_api() {
+    // The API no longer serves /v1/people/{id}. The command must fail with a
+    // clear message and no request, so an unreachable host proves none is made.
     bin()
         .args(["person", "%2e%2e%2Fkey%2Finfo"])
+        .env("COINPAPRIKA_API_KEY", "")
+        .env("HTTPS_PROXY", "http://127.0.0.1:9")
         .assert()
         .failure()
-        .stderr(predicate::str::contains("Error:"));
+        .stderr(predicate::str::contains("no longer serves person details"));
 }
 
 #[test]
