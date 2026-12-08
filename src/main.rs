@@ -229,11 +229,11 @@ enum Commands {
         tag_id: String,
     },
 
-    /// Get details about a person in crypto
-    #[command(after_help = "EXAMPLES:\n  coinpaprika-cli person vitalik-buterin")]
+    /// Removed: the API no longer serves person details
+    #[command(hide = true)]
     Person {
-        /// Person ID (e.g., vitalik-buterin, satoshi-nakamoto)
-        person_id: String,
+        /// Ignored; kept so old scripts get a clear message
+        person_id: Option<String>,
     },
 
     /// Search for coins, exchanges, people, and tags
@@ -387,7 +387,10 @@ async fn run_inner(cli: Cli) -> anyhow::Result<()> {
         Commands::ExchangeMarkets { exchange_id, limit, quotes } => commands::exchanges::execute_markets(&client, &exchange_id, limit, &quotes, output, raw).await,
         Commands::Tags { limit } => commands::tags::execute_list(&client, limit, output, raw).await,
         Commands::Tag { tag_id } => commands::tags::execute_detail(&client, &tag_id, output, raw).await,
-        Commands::Person { person_id } => commands::people::execute(&client, &person_id, output, raw).await,
+        Commands::Person { .. } => anyhow::bail!(
+            "the person command was removed: the CoinPaprika API no longer serves person details (/v1/people/{{id}}). \
+             `coinpaprika-cli search` still lists matching people"
+        ),
         Commands::Search { query, categories, limit, modifier } => {
             commands::search::execute(&client, &query, categories.as_deref(), limit, modifier.as_deref(), output, raw).await
         }

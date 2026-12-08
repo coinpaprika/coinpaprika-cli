@@ -1,7 +1,7 @@
 //! Validate and percent-encode a caller-supplied value so it can only ever
 //! be sent as a single, inert URL path segment.
 //!
-//! Every CLI command that takes a coin, exchange, tag, person or platform ID
+//! Every CLI command that takes a coin, exchange, tag or platform ID
 //! (or a contract address) builds a request path by interpolating that value
 //! with `format!`. Without this step a value like ".." or "%2e%2e" can make
 //! the final request go to a different path on the API host than the one
