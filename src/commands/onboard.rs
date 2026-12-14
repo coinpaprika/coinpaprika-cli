@@ -90,6 +90,9 @@ pub async fn execute(key: Option<String>) -> Result<()> {
     println!("  coinpaprika-cli global                   # market overview");
     println!("  coinpaprika-cli search ethereum          # find coins");
     println!();
+    println!("Source and issues: https://github.com/coinpaprika/coinpaprika-cli");
+    println!("If the CLI saves you time, a star on GitHub helps other developers find it.");
+    println!();
 
     Ok(())
 }

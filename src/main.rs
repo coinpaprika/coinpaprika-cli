@@ -21,7 +21,8 @@ use std::process::ExitCode;
                    Quick start:  coinpaprika-cli onboard\n\
                    Free vs paid: coinpaprika-cli plans\n\
                    API docs:     https://api.coinpaprika.com\n\
-                   Pricing:      https://coinpaprika.com/api/pricing"
+                   Pricing:      https://coinpaprika.com/api/pricing\n\
+                   GitHub:       https://github.com/coinpaprika/coinpaprika-cli"
 )]
 pub(crate) struct Cli {
     #[command(subcommand)]
