@@ -4,6 +4,8 @@
 
 Crypto market data from your terminal. 12,000+ cryptocurrencies, 350+ exchanges, real-time prices, OHLCV. Free tier, no API key needed to start.
 
+![Terminal recording: coinpaprika-cli lists the top five coins by market cap, then converts 0.5 BTC to US dollars](https://raw.githubusercontent.com/coinpaprika/coinpaprika-cli/main/assets/demo.gif)
+
 ## Quick start
 
 ```bash

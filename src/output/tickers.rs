@@ -1,5 +1,4 @@
 use tabled::{Table, Tabled};
-use tabled::settings::Style;
 
 use crate::commands::tickers::{Ticker, TickerHistoryPoint};
 use crate::output::{detail_field, format_percent, format_price, format_supply, format_usd, print_coinpaprika_footer, print_detail_table};
@@ -36,8 +35,7 @@ pub fn print_tickers_table(tickers: &[Ticker]) {
         }
     }).collect();
 
-    let table = Table::new(rows).with(Style::rounded()).to_string();
-    println!("{}", crate::output::sanitize(&table));
+    println!("{}", crate::output::render_table(Table::new(rows)));
     print_coinpaprika_footer();
 }
 
@@ -91,7 +89,6 @@ pub fn print_history_table(history: &[TickerHistoryPoint]) {
         market_cap: h.market_cap.map(format_usd).unwrap_or_else(|| "-".into()),
     }).collect();
 
-    let table = Table::new(rows).with(Style::rounded()).to_string();
-    println!("{}", crate::output::sanitize(&table));
+    println!("{}", crate::output::render_table(Table::new(rows)));
     print_coinpaprika_footer();
 }

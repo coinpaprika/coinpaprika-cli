@@ -1,5 +1,4 @@
 use tabled::{Table, Tabled};
-use tabled::settings::Style;
 
 use crate::commands::contracts::{Contract, ContractTicker, ContractHistoryPoint};
 use crate::output::{detail_field, format_percent, format_price, format_supply, format_usd, print_coinpaprika_footer, print_detail_table, sanitize, truncate_address};
@@ -32,8 +31,7 @@ pub fn print_contracts_table(contracts: &[Contract]) {
         active: c.active.map(|a| if a { "Yes" } else { "No" }.to_string()).unwrap_or_else(|| "-".into()),
     }).collect();
 
-    let table = Table::new(rows).with(Style::rounded()).to_string();
-    println!("{}", crate::output::sanitize(&table));
+    println!("{}", crate::output::render_table(Table::new(rows)));
     print_coinpaprika_footer();
 }
 
@@ -80,7 +78,6 @@ pub fn print_contract_history(data: &[ContractHistoryPoint]) {
         market_cap: d.market_cap.map(format_usd).unwrap_or_else(|| "-".into()),
     }).collect();
 
-    let table = Table::new(rows).with(Style::rounded()).to_string();
-    println!("{}", crate::output::sanitize(&table));
+    println!("{}", crate::output::render_table(Table::new(rows)));
     print_coinpaprika_footer();
 }
