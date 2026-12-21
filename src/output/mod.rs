@@ -1,8 +1,8 @@
 use anyhow::Result;
 use chrono::Utc;
 use serde::Serialize;
-use tabled::settings::object::Columns;
-use tabled::settings::{Modify, Style, Width};
+use tabled::settings::object::{Columns, Segment};
+use tabled::settings::{Format, Modify, Style, Width};
 use tabled::Table;
 
 #[derive(Clone, Copy, Debug, clap::ValueEnum)]
@@ -139,13 +139,36 @@ pub fn sanitize(s: &str) -> String {
         .collect()
 }
 
-pub fn print_detail_table(rows: Vec<[String; 2]>) {
-    let table = Table::from_iter(rows)
+/// Clean one table cell. A line break or tab inside API text becomes a space,
+/// so a value cannot start a fake row; the rest goes through [`sanitize`].
+fn sanitize_cell(s: &str) -> String {
+    sanitize(&s.replace("\r\n", " ").replace(['\n', '\r', '\t'], " "))
+}
+
+/// Render a table with every cell sanitized first.
+///
+/// The cells are cleaned before layout, never the finished string: the table's
+/// own line breaks are control characters too, and running [`sanitize`] over
+/// the rendered output prints the whole table on a single line.
+pub fn render_table(mut table: Table) -> String {
+    table
+        .modify(Segment::all(), Format::content(sanitize_cell))
         .with(Style::rounded())
-        .with(Modify::new(Columns::first()).with(Width::wrap(20)))
+        .to_string()
+}
+
+fn render_detail_table(rows: Vec<[String; 2]>) -> String {
+    let mut table = Table::from_iter(rows);
+    table
+        .modify(Segment::all(), Format::content(sanitize_cell))
+        .with(Style::rounded())
+        .with(Modify::new(Columns::first()).with(Width::wrap(24)))
         .with(Modify::new(Columns::last()).with(Width::wrap(80)))
-        .to_string();
-    println!("{}", sanitize(&table));
+        .to_string()
+}
+
+pub fn print_detail_table(rows: Vec<[String; 2]>) {
+    println!("{}", render_detail_table(rows));
 }
 
 pub fn print_coinpaprika_footer() {
@@ -262,5 +285,36 @@ mod tests {
     fn sanitize_keeps_unicode_text() {
         let s = "satoshi-nakamoto \u{00e9}\u{00e8} \u{4e2d}\u{6587}";
         assert_eq!(sanitize(s), s);
+    }
+
+    #[test]
+    fn a_table_keeps_one_line_per_row() {
+        let table = Table::from_iter([["Rank", "Symbol"], ["1", "BTC"], ["2", "ETH"]]);
+        let out = render_table(table);
+        let lines: Vec<&str> = out.lines().collect();
+        // Top border, header, separator, two rows, bottom border.
+        assert_eq!(lines.len(), 6, "{out}");
+        assert!(lines[3].contains("BTC") && !lines[3].contains("ETH"), "{out}");
+    }
+
+    #[test]
+    fn a_detail_table_keeps_one_line_per_row() {
+        let out = render_detail_table(vec![
+            ["Name".into(), "Bitcoin".into()],
+            ["Market Cap 24h Change".into(), "+1.00%".into()],
+        ]);
+        assert_eq!(out.lines().count(), 5, "{out}");
+        assert!(out.contains("Market Cap 24h Change"), "{out}");
+    }
+
+    #[test]
+    fn a_cell_cannot_break_the_table_or_carry_escapes() {
+        let hostile = "Evil\n\u{1b}]8;;https://example.invalid\u{7}row\ttab\u{9b}";
+        let detail = render_detail_table(vec![["Name".into(), hostile.into()]]);
+        let list = render_table(Table::from_iter([["Name"], [hostile]]));
+        for (out, lines) in [(&detail, 3), (&list, 5)] {
+            assert_eq!(out.lines().count(), lines, "{out:?}");
+            assert!(!out.chars().any(|c| c != '\n' && c.is_control()), "{out:?}");
+        }
     }
 }

@@ -1,5 +1,4 @@
 use tabled::{Table, Tabled};
-use tabled::settings::Style;
 
 use crate::commands::exchanges::{Exchange, ExchangeMarket};
 use crate::output::{detail_field, format_usd, print_coinpaprika_footer, print_detail_table, truncate};
@@ -37,8 +36,7 @@ pub fn print_exchanges_table(exchanges: &[Exchange]) {
         }
     }).collect();
 
-    let table = Table::new(rows).with(Style::rounded()).to_string();
-    println!("{}", crate::output::sanitize(&table));
+    println!("{}", crate::output::render_table(Table::new(rows)));
     print_coinpaprika_footer();
 }
 
@@ -102,7 +100,6 @@ pub fn print_exchange_markets_table(markets: &[ExchangeMarket]) {
         }
     }).collect();
 
-    let table = Table::new(rows).with(Style::rounded()).to_string();
-    println!("{}", crate::output::sanitize(&table));
+    println!("{}", crate::output::render_table(Table::new(rows)));
     print_coinpaprika_footer();
 }

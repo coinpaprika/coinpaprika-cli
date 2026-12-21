@@ -1,5 +1,4 @@
 use tabled::{Table, Tabled};
-use tabled::settings::Style;
 
 use crate::commands::search::SearchResult;
 use crate::output::{print_coinpaprika_footer, sanitize, truncate};
@@ -26,8 +25,7 @@ pub fn print_search_results(result: &SearchResult) {
                 name: truncate(&c.name, 30),
                 id: c.id.clone(),
             }).collect();
-            let table = Table::new(rows).with(Style::rounded()).to_string();
-            println!("{}\n", sanitize(&table));
+            println!("{}\n", crate::output::render_table(Table::new(rows)));
         }
     }
 

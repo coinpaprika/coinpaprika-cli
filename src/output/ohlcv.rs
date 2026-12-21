@@ -1,5 +1,4 @@
 use tabled::{Table, Tabled};
-use tabled::settings::Style;
 
 use crate::commands::ohlcv::OhlcvData;
 use crate::output::{format_price, format_usd, print_coinpaprika_footer};
@@ -30,7 +29,6 @@ pub fn print_ohlcv_table(data: &[OhlcvData]) {
         volume: d.volume.map(format_usd).unwrap_or_else(|| "-".into()),
     }).collect();
 
-    let table = Table::new(rows).with(Style::rounded()).to_string();
-    println!("{}", crate::output::sanitize(&table));
+    println!("{}", crate::output::render_table(Table::new(rows)));
     print_coinpaprika_footer();
 }

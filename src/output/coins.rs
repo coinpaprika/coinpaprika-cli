@@ -1,5 +1,4 @@
 use tabled::{Table, Tabled};
-use tabled::settings::Style;
 
 use crate::commands::coins::{CoinListItem, CoinDetail, CoinEvent, CoinExchange, CoinMarket};
 use crate::output::{detail_field, truncate, format_usd, print_coinpaprika_footer, print_detail_table};
@@ -27,8 +26,7 @@ pub fn print_coins_table(coins: &[CoinListItem]) {
         active: c.is_active.map(|a| if a { "Yes" } else { "No" }.to_string()).unwrap_or_else(|| "-".into()),
     }).collect();
 
-    let table = Table::new(rows).with(Style::rounded()).to_string();
-    println!("{}", crate::output::sanitize(&table));
+    println!("{}", crate::output::render_table(Table::new(rows)));
     print_coinpaprika_footer();
 }
 
@@ -85,8 +83,7 @@ pub fn print_events_table(events: &[CoinEvent]) {
         is_conference: e.is_conference.map(|v| if v { "Yes" } else { "No" }.to_string()).unwrap_or_else(|| "-".into()),
     }).collect();
 
-    let table = Table::new(rows).with(Style::rounded()).to_string();
-    println!("{}", crate::output::sanitize(&table));
+    println!("{}", crate::output::render_table(Table::new(rows)));
     print_coinpaprika_footer();
 }
 
@@ -104,8 +101,7 @@ pub fn print_coin_exchanges_table(exchanges: &[CoinExchange]) {
         volume_share: e.adjusted_volume_24h_share.map(|v| format!("{v:.2}%")).unwrap_or_else(|| "-".into()),
     }).collect();
 
-    let table = Table::new(rows).with(Style::rounded()).to_string();
-    println!("{}", crate::output::sanitize(&table));
+    println!("{}", crate::output::render_table(Table::new(rows)));
     print_coinpaprika_footer();
 }
 
@@ -143,7 +139,6 @@ pub fn print_markets_table(markets: &[CoinMarket]) {
         }
     }).collect();
 
-    let table = Table::new(rows).with(Style::rounded()).to_string();
-    println!("{}", crate::output::sanitize(&table));
+    println!("{}", crate::output::render_table(Table::new(rows)));
     print_coinpaprika_footer();
 }

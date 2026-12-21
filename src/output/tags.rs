@@ -1,5 +1,4 @@
 use tabled::{Table, Tabled};
-use tabled::settings::Style;
 
 use crate::commands::tags::Tag;
 use crate::output::{detail_field, print_coinpaprika_footer, print_detail_table, truncate};
@@ -27,8 +26,7 @@ pub fn print_tags_table(tags: &[Tag]) {
         icos: t.ico_counter.map(|c| c.to_string()).unwrap_or_else(|| "-".into()),
     }).collect();
 
-    let table = Table::new(rows).with(Style::rounded()).to_string();
-    println!("{}", crate::output::sanitize(&table));
+    println!("{}", crate::output::render_table(Table::new(rows)));
     print_coinpaprika_footer();
 }
 
