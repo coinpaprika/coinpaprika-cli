@@ -95,6 +95,15 @@ coinpaprika-cli --output json ticker btc-bitcoin
 coinpaprika-cli --output json --raw ticker btc-bitcoin
 ```
 
+## Use it from Codex
+
+The [CoinPaprika Skills plugin](https://github.com/coinpaprika/skills) gives Codex the full command reference for this CLI:
+
+```bash
+codex plugin marketplace add coinpaprika/skills
+codex plugin add coinpaprika-skills@coinpaprika
+```
+
 ## Links
 
 - API docs: https://api.coinpaprika.com
